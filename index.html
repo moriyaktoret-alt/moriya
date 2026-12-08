@@ -43,6 +43,7 @@ footer{font-size:.8rem;color:var(--muted);margin-top:28px}
 .ep img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}.ep span{display:block;padding:6px 8px}
 .ep.on{outline:3px solid var(--accent)}
 .nl{margin-top:22px}
+.tabs{display:flex;gap:6px;margin:6px 0 10px}.tab{width:auto;margin:0;flex:1;padding:9px 6px;font-size:.9rem;background:#e6e1d6;color:var(--ink);border-radius:8px}.tab.on{background:var(--accent);color:#fff}
 </style>
 </head>
 <body>
@@ -52,13 +53,23 @@ footer{font-size:.8rem;color:var(--muted);margin-top:28px}
 <p class="sub">ישיבה גבוהה ציונית-דתית בחוות שבעת הרועים, בגוש שילה. שמיניסט? בוא לשבוש ותראה בעצמך.</p>
 </header>
 
-<div class="video" id="video" data-id="UTernkDJ-MU" aria-label="צפייה בשיעור">
-<img src="https://i.ytimg.com/vi/UTernkDJ-MU/hqdefault.jpg" alt="">
+<div class="video" id="video" data-id="GVedZzixujQ" aria-label="צפייה בשיעור">
+<img src="https://i.ytimg.com/vi/GVedZzixujQ/hqdefault.jpg" alt="">
 <div class="play"><span>▶ צפו בשיעור</span></div>
 </div>
 
-<h3 class="gh">עוד פרקים מסדרת השו״ת בהלכה</h3>
-<div class="gallery">
+<div class="tabs"><button type="button" class="tab on" data-g="g1">הסכת "שיחות עם הרב ארלה הראל"</button><button type="button" class="tab" data-g="g2">שו״ת עם הרב ארלה הראל</button></div>
+<div class="gallery" id="g1">
+<button type="button" class="ep" data-id="_RGEYFKMcKE"><img loading="lazy" src="https://i.ytimg.com/vi/_RGEYFKMcKE/mqdefault.jpg" alt=""><span>פרק 1: למה ללמוד תורה?</span></button>
+<button type="button" class="ep" data-id="na94OuIURIc"><img loading="lazy" src="https://i.ytimg.com/vi/na94OuIURIc/mqdefault.jpg" alt=""><span>פרק 2: חזון הלימוד של הרב קוק</span></button>
+<button type="button" class="ep" data-id="J_X0ZwetSw0"><img loading="lazy" src="https://i.ytimg.com/vi/J_X0ZwetSw0/mqdefault.jpg" alt=""><span>פרק 3: בכל הישיבות למדו סדר הלכה</span></button>
+<button type="button" class="ep" data-id="bADmaNLgGeU"><img loading="lazy" src="https://i.ytimg.com/vi/bADmaNLgGeU/mqdefault.jpg" alt=""><span>פרק 4: מענה לטענות נגד לימוד הלכה</span></button>
+<button type="button" class="ep on" data-id="GVedZzixujQ"><img loading="lazy" src="https://i.ytimg.com/vi/GVedZzixujQ/mqdefault.jpg" alt=""><span>מה עניינה של ישיבת מוריה?</span></button>
+<button type="button" class="ep" data-id="QSniIoQ3oKU"><img loading="lazy" src="https://i.ytimg.com/vi/QSniIoQ3oKU/mqdefault.jpg" alt=""><span>פרק 6: הלכות חנוכה בימינו</span></button>
+<button type="button" class="ep" data-id="IxZn0QUDVS0"><img loading="lazy" src="https://i.ytimg.com/vi/IxZn0QUDVS0/mqdefault.jpg" alt=""><span>פרק 7: הרב חיים דרוקמן זצ״ל</span></button>
+<button type="button" class="ep" data-id="Iu0_ylbwsX0"><img loading="lazy" src="https://i.ytimg.com/vi/Iu0_ylbwsX0/mqdefault.jpg" alt=""><span>פרק 8: הרב אהרן ליכטנשטיין זצ״ל</span></button>
+</div>
+<div class="gallery" id="g2" style="display:none">
 <button type="button" class="ep" data-id="UgwCEu8vBh0"><img loading="lazy" src="https://i.ytimg.com/vi/UgwCEu8vBh0/mqdefault.jpg" alt=""><span>פרק 4: מתפלל לבד ופתאום יש מניין</span></button>
 <button type="button" class="ep" data-id="UTernkDJ-MU"><img loading="lazy" src="https://i.ytimg.com/vi/UTernkDJ-MU/mqdefault.jpg" alt=""><span>פרק 5: סושי, שווארמה וברכת האורז</span></button>
 <button type="button" class="ep" data-id="TeguU4UoUWs"><img loading="lazy" src="https://i.ytimg.com/vi/TeguU4UoUWs/mqdefault.jpg" alt=""><span>פרק 6: ספק דאורייתא ועירוב</span></button>
@@ -114,6 +125,7 @@ var qs=new URLSearchParams(location.search);
 function play(el){var id=el.dataset.id;el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';}
 var v2=document.getElementById('video2');v2.addEventListener('click',function(){play(v2)},{once:true});
 document.querySelectorAll('.ep').forEach(function(b){b.addEventListener('click',function(){v.dataset.id=b.dataset.id;play(v);document.querySelectorAll('.ep').forEach(function(x){x.classList.toggle('on',x===b)});v.scrollIntoView({behavior:'smooth',block:'center'});});});
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t)});['g1','g2'].forEach(function(g){document.getElementById(g).style.display=g===t.dataset.g?'flex':'none'});});});
 document.getElementById('fn').addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('nlemail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){alert('נא להזין מייל תקין');return;}
  document.getElementById('nlbtn').disabled=true;fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({type:'newsletter',email:em,gclid:qs.get('gclid')||'',src:qs.get('utm_campaign')||qs.get('src')||''})}).finally(function(){document.getElementById('fn').style.display='none';document.getElementById('nlok').style.display='block';});});
 
