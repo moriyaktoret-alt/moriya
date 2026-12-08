@@ -37,6 +37,12 @@ button:disabled{opacity:.6}
 .contacts small{display:block;font-weight:400;color:var(--muted)}
 .ok{display:none;text-align:center;padding:24px 10px}.ok h2{color:var(--accent)}
 footer{font-size:.8rem;color:var(--muted);margin-top:28px}
+.gh{font-size:1.1rem;margin:22px 0 8px}
+.gallery{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.ep{flex:0 0 46%;max-width:200px;border:0;background:#fff;border-radius:10px;padding:0;margin:0;cursor:pointer;text-align:right;color:var(--ink);font-size:.85rem;font-weight:600;scroll-snap-align:start;overflow:hidden;width:auto}
+.ep img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}.ep span{display:block;padding:6px 8px}
+.ep.on{outline:3px solid var(--accent)}
+.nl{margin-top:22px}
 </style>
 </head>
 <body>
@@ -46,9 +52,20 @@ footer{font-size:.8rem;color:var(--muted);margin-top:28px}
 <p class="sub">ישיבה גבוהה ציונית-דתית בחוות שבעת הרועים, בגוש שילה. שמיניסט? בוא לשבוש ותראה בעצמך.</p>
 </header>
 
-<div class="video" id="video" data-id="lRcTZg17gTM" aria-label="צפייה בשיעור">
-<img src="https://i.ytimg.com/vi/lRcTZg17gTM/hqdefault.jpg" alt="">
+<div class="video" id="video" data-id="UTernkDJ-MU" aria-label="צפייה בשיעור">
+<img src="https://i.ytimg.com/vi/UTernkDJ-MU/hqdefault.jpg" alt="">
 <div class="play"><span>▶ צפו בשיעור</span></div>
+</div>
+
+<h3 class="gh">עוד פרקים מסדרת השו״ת בהלכה</h3>
+<div class="gallery">
+<button type="button" class="ep" data-id="UgwCEu8vBh0"><img loading="lazy" src="https://i.ytimg.com/vi/UgwCEu8vBh0/mqdefault.jpg" alt=""><span>פרק 4: מתפלל לבד ופתאום יש מניין</span></button>
+<button type="button" class="ep" data-id="UTernkDJ-MU"><img loading="lazy" src="https://i.ytimg.com/vi/UTernkDJ-MU/mqdefault.jpg" alt=""><span>פרק 5: סושי, שווארמה וברכת האורז</span></button>
+<button type="button" class="ep" data-id="TeguU4UoUWs"><img loading="lazy" src="https://i.ytimg.com/vi/TeguU4UoUWs/mqdefault.jpg" alt=""><span>פרק 6: ספק דאורייתא ועירוב</span></button>
+<button type="button" class="ep" data-id="P8gwYs5h_pY"><img loading="lazy" src="https://i.ytimg.com/vi/P8gwYs5h_pY/mqdefault.jpg" alt=""><span>פרק 7: סינון לאינטרנט</span></button>
+<button type="button" class="ep" data-id="J5PwRkQ2Ank"><img loading="lazy" src="https://i.ytimg.com/vi/J5PwRkQ2Ank/mqdefault.jpg" alt=""><span>פרק 8: ברכת הגשמים בימינו</span></button>
+<button type="button" class="ep" data-id="lRcTZg17gTM"><img loading="lazy" src="https://i.ytimg.com/vi/lRcTZg17gTM/mqdefault.jpg" alt=""><span>פרק 10: ברק, רעם והים הגדול</span></button>
+<button type="button" class="ep" data-id="tw8mq9XL-Nk"><img loading="lazy" src="https://i.ytimg.com/vi/tw8mq9XL-Nk/mqdefault.jpg" alt=""><span>פרק 11: לפסוק הלכה עם AI?</span></button>
 </div>
 
 <ul class="points">
@@ -57,6 +74,9 @@ footer{font-size:.8rem;color:var(--muted);margin-top:28px}
 <li><b>מתוך עבודת ה' חסידית וארץ-ישראלית</b>, בחווה שעל אדמת נחלת שילה.</li>
 </ul>
 
+<h3 class="gh">הכירו את הישיבה</h3>
+<div class="video" id="video2" data-id="yCdO8ve_7mg"><img src="https://i.ytimg.com/vi/yCdO8ve_7mg/hqdefault.jpg" alt=""><div class="play"><span>▶ ישיבת מוריה</span></div></div>
+
 <div class="card" id="formcard">
 <h2>מתאמים שבוש</h2>
 <p>משאירים פרטים, ואחראי השבושים חוזר אליך תוך יום.</p>
@@ -64,18 +84,24 @@ footer{font-size:.8rem;color:var(--muted);margin-top:28px}
 <label for="name">שם מלא</label><input type="text" id="name" name="name" required autocomplete="name">
 <label for="phone">טלפון</label><input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="05X-XXXXXXX">
 <label for="school">ישיבה תיכונית / מקום לימודים</label><input type="text" id="school" name="school">
+<label for="email">מייל (לא חובה)</label><input type="email" id="email" name="email" autocomplete="email" style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem">
+<div class="consent"><input type="checkbox" id="nlck"><label for="nlck" style="margin:0;font-weight:400">צרפו אותי לניוזלטר השבועי של הישיבה</label></div>
 <div class="consent"><input type="checkbox" id="ok" required><label for="ok" style="margin:0;font-weight:400">אני מאשר/ת שהפרטים ישמשו את ישיבת מוריה רק לצורך יצירת קשר בנושא שבוש ולימוד בישיבה.</label></div>
 <button type="submit" id="btn">שלחו לי פרטים</button>
 </form>
 <div class="or">או ישירות:</div>
 <div class="contacts">
-<a href="tel:0585900761" class="call" data-conv="call">📞 רפאל טולדאנו<small>אחראי שבושים</small></a>
-<a href="https://wa.me/972585900761?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%91%D7%95%D7%A9%20%D7%91%D7%99%D7%A9%D7%99%D7%91%D7%AA%20%D7%9E%D7%95%D7%A8%D7%99%D7%94" class="wa" data-conv="call">💬 וואטסאפ<small>לרפאל</small></a>
-<a href="tel:0525757841" class="call" data-conv="call" style="grid-column:1/-1">📞 הרב אופיר טביב<small>משגיח רוחני</small></a>
+<a href="tel:0585900761" data-conv="call">📞 רפאל טולדאנו<small>אחראי שבושים</small></a>
+<a href="tel:0525757841" data-conv="call">📞 הרב אופיר טביב<small>משגיח רוחני</small></a>
+<a href="https://wa.me/972525757841?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%91%D7%95%D7%A9%20%D7%91%D7%99%D7%A9%D7%99%D7%91%D7%AA%20%D7%9E%D7%95%D7%A8%D7%99%D7%94" class="wa" data-conv="call" style="grid-column:1/-1">💬 וואטסאפ לרב אופיר טביב</a>
 </div>
 </div>
 
 <div class="card ok" id="thanks"><h2>תודה! קיבלנו.</h2><p>רפאל או הרב אופיר יחזרו אליך תוך יום לתיאום שבוש.</p></div>
+
+<div class="card nl" id="nlcard"><h2>רק הניוזלטר</h2><p>דבר תורה ועדכונים מהישיבה, פעם בשבוע במייל.</p>
+<form id="fn"><label for="nlemail">מייל</label><input type="email" id="nlemail" required style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem"><button type="submit" id="nlbtn" style="background:var(--accent2)">הרשמה לניוזלטר</button></form>
+<p id="nlok" style="display:none;margin-top:10px;color:var(--accent);font-weight:700">נרשמת. תודה!</p></div>
 
 <footer>ישיבת מוריה · חוות שבעת הרועים, גוש שילה.<br>
 פרטיות: הפרטים שנשלחים בטופס נשמרים אצל הישיבה בלבד, משמשים רק ליצירת קשר בנושא הלימוד בישיבה, ולא מועברים לאף גורם אחר. אפשר לבקש מחיקה בכל עת בטלפון 0585900761. האתר משתמש בכלי המדידה של Google Ads.</footer>
@@ -85,11 +111,17 @@ var v=document.getElementById('video');
 v.addEventListener('click',function(){var id=v.dataset.id;v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';},{once:true});
 document.querySelectorAll('[data-conv=call]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','conversion',{send_to:CONV_CALL});});});
 var qs=new URLSearchParams(location.search);
+function play(el){var id=el.dataset.id;el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';}
+var v2=document.getElementById('video2');v2.addEventListener('click',function(){play(v2)},{once:true});
+document.querySelectorAll('.ep').forEach(function(b){b.addEventListener('click',function(){v.dataset.id=b.dataset.id;play(v);document.querySelectorAll('.ep').forEach(function(x){x.classList.toggle('on',x===b)});v.scrollIntoView({behavior:'smooth',block:'center'});});});
+document.getElementById('fn').addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('nlemail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){alert('נא להזין מייל תקין');return;}
+ document.getElementById('nlbtn').disabled=true;fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({type:'newsletter',email:em,gclid:qs.get('gclid')||'',src:qs.get('utm_campaign')||qs.get('src')||''})}).finally(function(){document.getElementById('fn').style.display='none';document.getElementById('nlok').style.display='block';});});
+
 document.getElementById('f').addEventListener('submit',function(e){
  e.preventDefault();var f=e.target,name=f.name.value.trim(),phone=f.phone.value.replace(/[^\d+]/g,'');
  if(!name||phone.length<9||!document.getElementById('ok').checked){alert('נא למלא שם, טלפון תקין ולאשר את השימוש בפרטים');return;}
  var btn=document.getElementById('btn');btn.disabled=true;btn.textContent='שולח...';
- var body=new URLSearchParams({name:name,phone:phone,school:f.school.value.trim(),gclid:qs.get('gclid')||'',src:qs.get('utm_campaign')||qs.get('src')||'',page:location.href});
+ var body=new URLSearchParams({type:'shabbos',email:(f.email.value||'').trim(),newsletter:document.getElementById('nlck').checked?'כן':'',name:name,phone:phone,school:f.school.value.trim(),gclid:qs.get('gclid')||'',src:qs.get('utm_campaign')||qs.get('src')||'',page:location.href});
  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).finally(function(){
   if(window.gtag)gtag('event','conversion',{send_to:CONV_LEAD});
   document.getElementById('formcard').style.display='none';document.getElementById('thanks').style.display='block';
