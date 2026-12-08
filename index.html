@@ -92,9 +92,11 @@ footer{font-size:.8rem;color:var(--muted);margin-top:28px}
 <h2>מתאמים שבוש</h2>
 <p>משאירים פרטים, ואחראי השבושים חוזר אליך תוך יום.</p>
 <form id="f" novalidate>
-<label for="name">שם מלא</label><input type="text" id="name" name="name" required autocomplete="name">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="fname">שם פרטי</label><input type="text" id="fname" name="fname" required autocomplete="given-name"></div><div><label for="lname">שם משפחה</label><input type="text" id="lname" name="lname" required autocomplete="family-name"></div></div>
 <label for="phone">טלפון</label><input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="05X-XXXXXXX">
-<label for="school">ישיבה תיכונית / מקום לימודים</label><input type="text" id="school" name="school">
+<label for="city">מקום מגורים</label><input type="text" id="city" name="city" autocomplete="address-level2">
+<label for="grade">באיזה שיעור אתה?</label><select id="grade" name="grade" required style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem;font-family:inherit;background:#fff"><option value="">בחר…</option><option>שמיניסט (י״ב)</option><option>שיעור א׳</option><option>שיעור ב׳</option><option>שיעור ג׳</option><option>שיעור ד׳</option><option>שיעור ה׳</option><option>שיעור ו׳ ומעלה</option></select>
+<label for="school">מקום לימודים נוכחי</label><input type="text" id="school" name="school">
 <label for="email">מייל (לא חובה)</label><input type="email" id="email" name="email" autocomplete="email" style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem">
 <div class="consent"><input type="checkbox" id="nlck"><label for="nlck" style="margin:0;font-weight:400">צרפו אותי לניוזלטר השבועי של הישיבה</label></div>
 <div class="consent"><input type="checkbox" id="ok" required><label for="ok" style="margin:0;font-weight:400">אני מאשר/ת שהפרטים ישמשו את ישיבת מוריה רק לצורך יצירת קשר בנושא שבוש ולימוד בישיבה.</label></div>
@@ -130,10 +132,10 @@ document.getElementById('fn').addEventListener('submit',function(e){e.preventDef
  document.getElementById('nlbtn').disabled=true;fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({type:'newsletter',email:em,gclid:qs.get('gclid')||'',src:qs.get('utm_campaign')||qs.get('src')||''})}).finally(function(){document.getElementById('fn').style.display='none';document.getElementById('nlok').style.display='block';});});
 
 document.getElementById('f').addEventListener('submit',function(e){
- e.preventDefault();var f=e.target,name=f.name.value.trim(),phone=f.phone.value.replace(/[^\d+]/g,'');
- if(!name||phone.length<9||!document.getElementById('ok').checked){alert('נא למלא שם, טלפון תקין ולאשר את השימוש בפרטים');return;}
+ e.preventDefault();var f=e.target,fn=f.fname.value.trim(),ln=f.lname.value.trim(),name=(fn+' '+ln).trim(),phone=f.phone.value.replace(/[^\d+]/g,'');
+ if(!fn||!ln||!f.grade.value||phone.length<9||!document.getElementById('ok').checked){alert('נא למלא שם פרטי ומשפחה, שיעור, טלפון תקין ולאשר את השימוש בפרטים');return;}
  var btn=document.getElementById('btn');btn.disabled=true;btn.textContent='שולח...';
- var body=new URLSearchParams({type:'shabbos',email:(f.email.value||'').trim(),newsletter:document.getElementById('nlck').checked?'כן':'',name:name,phone:phone,school:f.school.value.trim(),gclid:qs.get('gclid')||'',src:qs.get('utm_campaign')||qs.get('src')||'',page:location.href});
+ var body=new URLSearchParams({type:'shabbos',email:(f.email.value||'').trim(),newsletter:document.getElementById('nlck').checked?'כן':'',name:name,fname:fn,lname:ln,city:f.city.value.trim(),grade:f.grade.value,phone:phone,school:f.school.value.trim(),gclid:qs.get('gclid')||'',src:qs.get('utm_campaign')||qs.get('src')||'',page:location.href});
  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).finally(function(){
   if(window.gtag)gtag('event','conversion',{send_to:CONV_LEAD});
   document.getElementById('formcard').style.display='none';document.getElementById('thanks').style.display='block';
