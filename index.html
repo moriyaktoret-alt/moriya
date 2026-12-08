@@ -17,7 +17,7 @@ var SCRIPT_URL='https://script.google.com/macros/s/AKfycbzzjyhgqhZOW-iQMrA4G8Uia
 :root{--ink:#1d2a22;--muted:#5b6b60;--bg:#f6f3ec;--card:#fff;--accent:#2f5d3a;--accent2:#b07a2a}
 *{box-sizing:border-box}body{margin:0;font-family:"Assistant","Rubik",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 .wrap{max-width:640px;margin:0 auto;padding:20px 18px 40px}
-header{padding:28px 0 8px}h1{font-size:1.75rem;line-height:1.25;margin:0 0 10px}
+header{padding:12px 0 8px}h1{font-size:1.75rem;line-height:1.25;margin:0 0 10px}
 .sub{color:var(--muted);font-size:1.05rem;margin:0}
 .video{position:relative;padding-top:56.25%;margin:22px 0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer}
 .video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
@@ -43,6 +43,8 @@ footer{font-size:.8rem;color:var(--muted);margin-top:28px}
 .ep img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}.ep span{display:block;padding:6px 8px}
 .ep.on{outline:3px solid var(--accent)}
 .nl{margin-top:22px}
+.hero{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;margin-bottom:16px}
+.pic{width:100%;border-radius:12px;display:block;margin:0 0 10px}
 .cta{display:block;text-align:center;margin:16px 0 0;padding:13px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;font-size:1.05rem}
 html{scroll-behavior:smooth}
 .tabs{display:flex;gap:6px;margin:6px 0 10px}.tab{width:auto;margin:0;flex:1;padding:9px 6px;font-size:.9rem;background:#e6e1d6;color:var(--ink);border-radius:8px}.tab.on{background:var(--accent);color:#fff}
@@ -51,6 +53,7 @@ html{scroll-behavior:smooth}
 <body>
 <div class="wrap">
 <header>
+<img class="hero" src="img/beit-midrash.jpg" alt="בית המדרש של ישיבת מוריה בחוות שבעת הרועים בשעת ערב">
 <h1>הרשמה לשבוש בישיבת מוריה</h1>
 <p class="sub">ישיבה גבוהה ציונית-דתית בחוות שבעת הרועים, בגוש שילה. לומדים הלכה בעיון, מהמקור ועד הפסק. שמיניסט? בוא לשבוש ותראה בעצמך.</p>
 <a href="#formcard" class="cta">לטופס ההרשמה לשבוש ↓</a>
@@ -92,6 +95,7 @@ html{scroll-behavior:smooth}
 </ul>
 
 <h3 class="gh">הכירו את הישיבה</h3>
+<img class="pic" src="img/welcome.jpg" alt="ברוכים הבאים לישיבת מוריה" loading="lazy">
 <div class="video" id="video2" data-id="yCdO8ve_7mg"><img src="https://i.ytimg.com/vi/yCdO8ve_7mg/hqdefault.jpg" alt=""><div class="play"><span>▶ ישיבת מוריה</span></div></div>
 
 <div class="card" id="formcard">
