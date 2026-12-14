@@ -58,7 +58,33 @@ html{scroll-behavior:smooth}
 <img class="hero" src="img/welcome.jpg" alt="ברוכים הבאים לישיבת מוריה – מבנה הישיבה בחוות שבעת הרועים">
 <h1>הרשמה לשבוש בישיבת מוריה</h1>
 <p class="sub">ישיבה גבוהה ציונית-דתית בחוות שבעת הרועים, בגוש שילה. לומדים הלכה בעיון, מהמקור ועד הפסק. שמיניסט? בוא לשבוש ותראה בעצמך.</p>
-<a href="#formcard" class="cta">לטופס ההרשמה לשבוש ↓</a>
+<div class="card" id="formcard">
+<h2>הרשמה לשבוש – 3 פרטים וזהו</h2>
+<p>משאירים פרטים, ואחראי השבושים חוזר אליך תוך יום.</p>
+<form id="f" novalidate>
+<label for="fname">שם</label><input type="text" id="fname" name="fname" required autocomplete="given-name">
+<label for="phone">טלפון</label><input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="05X-XXXXXXX">
+<label for="grade">באיזה שיעור אתה?</label><select id="grade" name="grade" required style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem;font-family:inherit;background:#fff"><option value="">בחר…</option><option>שמיניסט (י״ב)</option><option>שיעור א׳</option><option>שיעור ב׳</option><option>שיעור ג׳</option><option>שיעור ד׳</option><option>שיעור ה׳</option><option>שיעור ו׳ ומעלה</option></select>
+<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--muted)">עוד פרטים (לא חובה)</summary>
+<label for="lname">שם משפחה</label><input type="text" id="lname" name="lname" autocomplete="family-name">
+<label for="city">מקום מגורים</label><input type="text" id="city" name="city" autocomplete="address-level2">
+<label for="school">מקום לימודים נוכחי</label><input type="text" id="school" name="school">
+<label for="notes">הערות / שאלות</label><textarea id="notes" name="notes" rows="3" maxlength="500" style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem;font-family:inherit;background:#fff"></textarea>
+<label for="email">מייל</label><input type="email" id="email" name="email" autocomplete="email" style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem;font-family:inherit;background:#fff">
+<div class="consent"><input type="checkbox" id="nlck"><label for="nlck" style="margin:0;font-weight:400">צרפו אותי לניוזלטר השבועי של הישיבה</label></div>
+</details>
+<p style="font-size:.8rem;color:var(--muted);margin:12px 0 0">הפרטים משמשים רק ליצירת קשר בנושא שבוש ולימוד בישיבה.</p>
+<button type="submit" id="btn">שלחו לי פרטים</button>
+</form>
+<div class="or">או ישירות:</div>
+<div class="contacts">
+<a href="tel:0585900761" data-conv="call">📞 רפאל טולדאנו<small>אחראי שבושים</small></a>
+<a href="tel:0525757841" data-conv="call">📞 הרב אופיר טביב<small>משגיח רוחני</small></a>
+<a href="https://wa.me/972525757841?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%91%D7%95%D7%A9%20%D7%91%D7%99%D7%A9%D7%99%D7%91%D7%AA%20%D7%9E%D7%95%D7%A8%D7%99%D7%94" class="wa" data-conv="call" style="grid-column:1/-1">💬 וואטסאפ לרב אופיר טביב</a>
+</div>
+</div>
+
+<div class="card ok" id="thanks"><h2>תודה! קיבלנו.</h2><p>רפאל או הרב אופיר יחזרו אליך תוך יום לתיאום שבוש.</p></div>
 </header>
 
 <div class="video" id="video" data-id="GVedZzixujQ" aria-label="צפייה בשיעור">
@@ -101,35 +127,17 @@ html{scroll-behavior:smooth}
 <h3 class="gh">הכירו את הישיבה</h3>
 <div class="video" id="video2" data-id="yCdO8ve_7mg"><img src="https://i.ytimg.com/vi/yCdO8ve_7mg/hqdefault.jpg" alt=""><div class="play"><span>▶ ישיבת מוריה</span></div></div>
 
-<div class="card" id="formcard">
-<h2>טופס הרשמה לשבוש</h2>
-<p>משאירים פרטים, ואחראי השבושים חוזר אליך תוך יום.</p>
-<form id="f" novalidate>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="fname">שם פרטי</label><input type="text" id="fname" name="fname" required autocomplete="given-name"></div><div><label for="lname">שם משפחה</label><input type="text" id="lname" name="lname" required autocomplete="family-name"></div></div>
-<label for="phone">טלפון</label><input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="05X-XXXXXXX">
-<label for="city">מקום מגורים</label><input type="text" id="city" name="city" autocomplete="address-level2">
-<label for="grade">באיזה שיעור אתה?</label><select id="grade" name="grade" required style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem;font-family:inherit;background:#fff"><option value="">בחר…</option><option>שמיניסט (י״ב)</option><option>שיעור א׳</option><option>שיעור ב׳</option><option>שיעור ג׳</option><option>שיעור ד׳</option><option>שיעור ה׳</option><option>שיעור ו׳ ומעלה</option></select>
-<label for="school">מקום לימודים נוכחי</label><input type="text" id="school" name="school">
-<label for="notes">הערות / שאלות (לא חובה)</label><textarea id="notes" name="notes" rows="3" maxlength="500" style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem;font-family:inherit"></textarea>
-<label for="email">מייל (לא חובה)</label><input type="email" id="email" name="email" autocomplete="email" style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem">
-<div class="consent"><input type="checkbox" id="nlck"><label for="nlck" style="margin:0;font-weight:400">צרפו אותי לניוזלטר השבועי של הישיבה</label></div>
-<div class="consent"><input type="checkbox" id="ok" required><label for="ok" style="margin:0;font-weight:400">אני מאשר/ת שהפרטים ישמשו את ישיבת מוריה רק לצורך יצירת קשר בנושא שבוש ולימוד בישיבה.</label></div>
-<button type="submit" id="btn">שלחו לי פרטים</button>
-</form>
-<div class="or">או ישירות:</div>
-<div class="contacts">
-<a href="tel:0585900761" data-conv="call">📞 רפאל טולדאנו<small>אחראי שבושים</small></a>
-<a href="tel:0525757841" data-conv="call">📞 הרב אופיר טביב<small>משגיח רוחני</small></a>
-<a href="https://wa.me/972525757841?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%91%D7%95%D7%A9%20%D7%91%D7%99%D7%A9%D7%99%D7%91%D7%AA%20%D7%9E%D7%95%D7%A8%D7%99%D7%94" class="wa" data-conv="call" style="grid-column:1/-1">💬 וואטסאפ לרב אופיר טביב</a>
-</div>
-</div>
 
-<div class="card ok" id="thanks"><h2>תודה! קיבלנו.</h2><p>רפאל או הרב אופיר יחזרו אליך תוך יום לתיאום שבוש.</p></div>
 
 <div class="card nl" id="nlcard"><h2>רק הניוזלטר</h2><p>דבר תורה ועדכונים מהישיבה, פעם בשבוע במייל.</p>
 <form id="fn"><label for="nlemail">מייל</label><input type="email" id="nlemail" required style="width:100%;padding:12px;border:1px solid #cfd6cf;border-radius:8px;font-size:1rem"><button type="submit" id="nlbtn" style="background:var(--accent2)">הרשמה לניוזלטר</button></form>
 <p id="nlok" style="display:none;margin-top:10px;color:var(--accent);font-weight:700">נרשמת. תודה!</p></div>
 
+<div id="sbar" style="position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.12);z-index:50">
+<a href="https://wa.me/972525757841?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%91%D7%95%D7%A9%20%D7%91%D7%99%D7%A9%D7%99%D7%91%D7%AA%20%D7%9E%D7%95%D7%A8%D7%99%D7%94" data-conv="call" style="flex:1;text-align:center;padding:12px 4px;border-radius:8px;background:#25D366;color:#fff;font-weight:700;text-decoration:none">💬 וואטסאפ</a>
+<a href="tel:0585900761" data-conv="call" style="flex:1;text-align:center;padding:12px 4px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none">📞 התקשר</a>
+<a href="#formcard" style="flex:1;text-align:center;padding:12px 4px;border-radius:8px;border:2px solid var(--accent);color:var(--accent);font-weight:700;text-decoration:none">✍️ הרשמה</a></div>
+<div style="height:70px"></div>
 <footer>ישיבת מוריה · חוות שבעת הרועים, גוש שילה.<br>
 פרטיות: הפרטים שנשלחים בטופס נשמרים אצל הישיבה בלבד, משמשים רק ליצירת קשר בנושא הלימוד בישיבה, ולא מועברים לאף גורם אחר. אפשר לבקש מחיקה בכל עת בטלפון 0585900761. האתר משתמש בכלי המדידה של Google Ads.</footer>
 </div>
@@ -147,7 +155,7 @@ document.getElementById('fn').addEventListener('submit',function(e){e.preventDef
 
 document.getElementById('f').addEventListener('submit',function(e){
  e.preventDefault();var f=e.target,fn=f.fname.value.trim(),ln=f.lname.value.trim(),name=(fn+' '+ln).trim(),phone=f.phone.value.replace(/[^\d+]/g,'');
- if(!fn||!ln||!f.grade.value||phone.length<9||!document.getElementById('ok').checked){alert('נא למלא שם פרטי ומשפחה, שיעור, טלפון תקין ולאשר את השימוש בפרטים');return;}
+ if(!fn||!f.grade.value||phone.length<9){alert('נא למלא שם, טלפון תקין ושיעור');return;}
  var btn=document.getElementById('btn');btn.disabled=true;btn.textContent='שולח...';
  var body=new URLSearchParams({type:'shabbos',email:(f.email.value||'').trim(),newsletter:document.getElementById('nlck').checked?'כן':'',name:name,fname:fn,lname:ln,city:f.city.value.trim(),grade:f.grade.value,notes:f.notes.value.trim(),phone:phone,school:f.school.value.trim(),gclid:qs.get('gclid')||'',src:qs.get('utm_campaign')||qs.get('src')||'',page:location.href});
  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).finally(function(){
